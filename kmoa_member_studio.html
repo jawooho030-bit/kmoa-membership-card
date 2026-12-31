@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMOA Member Studio — Editorial Membership & CRM</title>
+  <!-- Google Fonts: Playfair Display (Editorial Serif) + Inter & Noto Sans (Full Mongolian Cyrillic Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <!-- html2canvas for 3x Retina PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --navy: #14204F;
+      --navy-deep: #0E173A;
+      --blue: #243878;
+      --red: #9E3845;
+      --red-soft: rgba(158, 56, 69, 0.08);
+      --ink: #17191C;
+      --white: #FFFFFF;
+      --paper: #F5F6F9;
+      --line: rgba(20, 32, 79, 0.14);
+      --line-strong: rgba(20, 32, 79, 0.24);
+      --muted: #60697A;
+      --amber-bg: #FFF8EE;
+      --amber-border: #D97706;
+      --amber-text: #92400E;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-card: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Editorial Top Header */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 4px solid var(--navy);
+      border-top-color: var(--red);
+      transform: rotate(-28deg);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--navy);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--navy);
+    }
+
+    .nav-tab.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(20, 32, 79, 0.2);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: inherit;
+    }
+
+    .nav-tab:not(.active) .tab-badge {
+      background: rgba(20, 32, 79, 0.08);
+      color: var(--navy);
+    }
+
+    @media (max-width: 820px) {
+      .brand-sep,
+      .brand-sub {
+        display: none;
+      }
+      .studio-header {
+        padding: 0 16px;
+      }
+      .nav-tab {
+        padding: 7px 12px;
+        font-size: 10.5px;
+      }
+    }
+
+    /* Tab Views */
+    .tab-panel {
+      display: none;
+      flex: 1;
+    }
+
+    .tab-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TAB 1: CARD STUDIO ================= */
+    .studio-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+
+    @media (max-width: 1080px) {
+      .studio-workspace {
+        grid-template-columns: 1fr;
+      }
+      .control-panel {
+        max-height: none !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    /* Left Staff Control Panel */
+    .control-panel {
+      background: var(--white);
+      border-right: 1px solid var(--line);
+      padding: 24px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      max-height: calc(100vh - 64px);
+    }
+
+    .panel-section {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .section-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .editing-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: rgba(20, 32, 79, 0.08);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    /* Logo Upload */
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo-thumb-box {
+      width: 52px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-thumb-box img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+
+    .btn-upload {
+      flex: 1;
+      min-width: 140px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px dashed var(--navy);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-upload:hover {
+      border-color: var(--red);
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .btn-upload input[type="file"] {
+      display: none;
+    }
+
+    .btn-outline-sm {
+      padding: 9px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline-sm:hover {
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    /* Form Controls */
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: all 0.16s ease;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 60px;
+      line-height: 1.4;
+      font-size: 12.5px;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      background: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(20, 32, 79, 0.08);
+    }
+
+    /* Real-Time Duplicate Check Banner */
+    .duplicate-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      border-left: 3px solid var(--amber-border);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--amber-text);
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .duplicate-banner.show {
+      display: flex;
+    }
+
+    .duplicate-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-load-dup {
+      border: 1px solid var(--amber-border);
+      background: var(--white);
+      color: var(--amber-text);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-load-dup:hover {
+      background: var(--amber-border);
+      color: var(--white);
+    }
+
+    /* Procedure Chips */
+    .procedure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    @media (max-width: 440px) {
+      .procedure-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .proc-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .proc-chip:hover {
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    .proc-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .proc-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .proc-en {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .proc-mn {
+      font-size: 9.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .proc-chip.active .proc-en {
+      color: var(--white);
+    }
+
+    .proc-chip.active .proc-mn {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .proc-check {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--white);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .proc-chip.active .proc-check {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .proc-chip.active .proc-check::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 1px;
+      width: 5px;
+      height: 8px;
+      border: solid var(--white);
+      border-width: 0 1.8px 1.8px 0;
+      transform: rotate(45deg);
+    }
+
+    /* Action Buttons */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--navy);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--red);
+    }
+
+    .btn-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-save {
+      padding: 10px 14px;
+      border: 1px solid var(--navy);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-save:hover {
+      background: rgba(20, 32, 79, 0.06);
+    }
+
+    .btn-reset {
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-reset:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Right Panel: Live Editorial Card Preview Gallery */
+    .preview-gallery {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background-image: radial-gradient(rgba(20, 32, 79, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .gallery-toolbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* LUXURY EDITORIAL MEMBERSHIP CARD (Fluid min-height, NEVER fixed height) */
+    .card-shell {
+      width: 100%;
+      max-width: 720px;
+      min-height: 440px;
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 44px 32px;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Pure White Editorial Theme */
+    .card-shell.theme-white {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FAFBFD 65%, #F2F4F8 100%);
+      color: var(--navy);
+      border: 1px solid rgba(20, 32, 79, 0.14);
+      box-shadow:
+        0 30px 70px rgba(20, 32, 79, 0.13),
+        0 8px 20px rgba(20, 32, 79, 0.05);
+    }
+
+    /* Deep Navy Luxury Theme */
+    .card-shell.theme-navy {
+      background: linear-gradient(145deg, #182760 0%, #14204F 52%, #0C1434 100%);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 32px 76px rgba(10, 16, 40, 0.34),
+        0 8px 22px rgba(10, 16, 40, 0.2);
+    }
+
+    /* Crisp Hairline Inner Frame */
+    .card-shell::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card-shell.theme-white::before {
+      border: 1px solid rgba(20, 32, 79, 0.12);
+    }
+
+    .card-shell.theme-navy::before {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Muted Red Architectural Accent Stripe */
+    .card-red-stripe {
+      position: absolute;
+      top: 0;
+      left: 44px;
+      width: 68px;
+      height: 5px;
+      background: var(--red);
+      z-index: 3;
+    }
+
+    /* Translucent Geometric Ring Watermark echoing KMOA 'O' */
+    .card-watermark {
+      position: absolute;
+      right: -76px;
+      bottom: -86px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-shell.theme-white .card-watermark {
+      border: 42px solid rgba(20, 32, 79, 0.032);
+      border-top-color: rgba(158, 56, 69, 0.055);
+    }
+
+    .card-shell.theme-navy .card-watermark {
+      border: 42px solid rgba(255, 255, 255, 0.038);
+      border-top-color: rgba(158, 56, 69, 0.18);
+    }
+
+    /* Card Top Row */
+    .card-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-top: 6px;
+    }
+
+    .card-logo-slot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 38px;
+    }
+
+    .card-uploaded-logo {
+      max-height: 40px;
+      max-width: 190px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+    }
+
+    .card-default-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .card-default-wordmark {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      line-height: 1;
+    }
+
+    .card-shell.theme-white .card-default-wordmark {
+      color: var(--navy);
+    }
+
+    .card-shell.theme-navy .card-default-wordmark {
+      color: var(--white);
+    }
+
+    .card-default-sub {
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.72;
+    }
+
+    .card-eyebrow {
+      text-align: right;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      opacity: 0.74;
+      white-space: nowrap;
+    }
+
+    /* Card Hero Center */
+    .card-hero {
+      position: relative;
+      z-index: 3;
+      padding: 36px 0 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .card-member-name {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.18;
+      text-transform: uppercase;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    .card-shell.theme-white .card-member-name {
+      color: var(--navy);
+    }
+
+    .card-shell.theme-navy .card-member-name {
+      color: var(--white);
+    }
+
+    .card-rule-accent {
+      width: 36px;
+      height: 1.5px;
+      background: var(--red);
+    }
+
+    /* Typographic Inline Stream of Selected Procedures */
+    .card-procedures-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .card-procedures-en {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.55;
+    }
+
+    .card-shell.theme-white .card-procedures-en {
+      color: var(--blue);
+    }
+
+    .card-shell.theme-navy .card-procedures-en {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .card-procedures-mn {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      opacity: 0.62;
+      word-break: break-word;
+    }
+
+    .proc-dot {
+      color: var(--red);
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .card-welcome-line {
+      font-family: "Playfair Display", "Noto Sans", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-top: 4px;
+    }
+
+    .card-shell.theme-white .card-welcome-line {
+      color: var(--red);
+    }
+
+    .card-shell.theme-navy .card-welcome-line {
+      color: #E7B3BA;
+    }
+
+    /* Card Bottom Metadata Bar */
+    .card-bottom {
+      position: relative;
+      z-index: 3;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .card-shell.theme-white .card-bottom {
+      border-top: 1px solid rgba(20, 32, 79, 0.1);
+    }
+
+    .card-shell.theme-navy .card-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .card-meta-stream {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      opacity: 0.78;
+    }
+
+    .meta-sep {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .card-club-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      white-space: nowrap;
+    }
+
+    .preview-hint {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    /* ================= TAB 2: MEMBER DATABASE (CRM) ================= */
+    .crm-container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Summary KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--navy);
+    }
+
+    .kpi-card.accent-red::before {
+      background: var(--red);
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    /* CRM Toolbar */
+    .crm-toolbar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crm-search {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .crm-filter {
+      min-width: 165px;
+    }
+
+    .btn-csv {
+      padding: 9px 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--navy);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-csv:hover {
+      background: var(--red);
+    }
+
+    /* Editorial Data Table */
+    .table-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .crm-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      text-align: left;
+    }
+
+    .crm-table thead th {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--paper);
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .crm-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    .crm-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .crm-table tbody tr:hover {
+      background: rgba(245, 246, 249, 0.7);
+    }
+
+    .cell-id {
+      font-family: "Inter", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .cell-name {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .cell-procs {
+      font-size: 11.5px;
+      color: var(--blue);
+      line-height: 1.4;
+      max-width: 240px;
+    }
+
+    .status-select-inline {
+      padding: 5px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inquiry-meta {
+      font-size: 11.5px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .inquiry-date {
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-row {
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-row-load {
+      border: 1px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-row-load:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-row-del {
+      border: 1px solid rgba(158, 56, 69, 0.35);
+      background: var(--white);
+      color: var(--red);
+    }
+
+    .btn-row-del:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .empty-table-state {
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: 0 14px 32px rgba(20, 32, 79, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal for Delete Confirmation (No native confirm/alert) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 23, 58, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(20, 32, 79, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header with Tab Switcher -->
+  <header class="studio-header">
+    <div class="brand-group">
+      <div class="brand-mark-ring" aria-hidden="true"></div>
+      <div class="brand-title">KMOA Member Studio</div>
+      <div class="brand-sep"></div>
+      <div class="brand-sub">Seoul &middot; Ulaanbaatar Concierge</div>
+    </div>
+    <nav class="nav-tabs" aria-label="Workspace navigation">
+      <button type="button" class="nav-tab active" data-tab="studio">Card Studio</button>
+      <button type="button" class="nav-tab" data-tab="database">
+        <span>Member Database</span>
+        <span class="tab-badge" id="dbCountBadge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ================= TAB 1: CARD STUDIO ================= -->
+  <section class="tab-panel active" id="tab-studio">
+    <div class="studio-workspace">
+      <!-- Left Staff Control Panel -->
+      <aside class="control-panel">
+        <!-- Logo Section -->
+        <div class="panel-section">
+          <div class="section-header">
+            <span class="section-eyebrow">01 &middot; Official Brand Logo</span>
+            <span class="editing-pill" id="editingModePill" style="display:none;">Editing Record</span>
+          </div>
+          <div class="logo-row">
+            <div class="logo-thumb-box" id="logoThumbBox">
+              <span style="font-size:9px;font-weight:700;color:#14204F;letter-spacing:0.12em;">KMOA</span>
+            </div>
+            <label class="btn-upload">
+              <span>Upload Logo</span>
+              <input type="file" id="logoFileInput" accept="image/*" />
+            </label>
+            <button type="button" class="btn-outline-sm" id="resetLogoBtn">Reset to Vector Wordmark</button>
+          </div>
+        </div>
+
+        <!-- Member Information Section -->
+        <div class="panel-section">
+          <div class="section-header">
+            <span class="section-eyebrow">02 &middot; Member Information</span>
+            <span class="section-meta" id="activeMemberIdLabel">New Member ID</span>
+          </div>
+
+          <div class="field-stack">
+            <div class="field-group">
+              <label class="field-label" for="fullNameInput">Full Name</label>
+              <input class="field-input" id="fullNameInput" type="text" value="BAT-ERDENE SUKHBAATAR" placeholder="e.g. BAT-ERDENE SUKHBAATAR" />
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label class="field-label" for="dobInput">Date of Birth</label>
+                <input class="field-input" id="dobInput" type="text" value="1994.08.15" placeholder="YYYY.MM.DD" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contactInput">Contact (Phone / FB / IG)</label>
+                <input class="field-input" id="contactInput" type="text" value="+976 9911-8824" placeholder="+976 9911-8824" />
+              </div>
+            </div>
+
+            <!-- Real-time Duplicate Check Alert -->
+            <div class="duplicate-banner" id="duplicateBanner" role="alert">
+              <div id="duplicateMessage"></div>
+              <div class="duplicate-actions">
+                <button type="button" class="btn-load-dup" id="loadDuplicateBtn">Load Record</button>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label class="field-label" for="sourceInput">Lead Source</label>
+                <select class="field-select" id="sourceInput">
+                  <option value="Facebook">Facebook</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Walk-in">Walk-in</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="statusInput">Status</label>
+                <select class="field-select" id="statusInput">
+                  <option value="New Inquiry">New Inquiry</option>
+                  <option value="Consulting">Consulting</option>
+                  <option value="Booked">Booked</option>
+                  <option value="Visited Seoul">Visited Seoul</option>
+                  <option value="VIP Returning">VIP Returning</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="welcomeInput">Welcome Message (Shown on Card)</label>
+              <input class="field-input" id="welcomeInput" type="text" value="Welcome to KMOA Seoul." placeholder="Welcome to KMOA Seoul." />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="notesInput">Staff Notes (CRM Only)</label>
+              <textarea class="field-textarea" id="notesInput" placeholder="Internal consultation notes, preferred travel window, etc."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Procedures Multi-Select Section -->
+        <div class="panel-section">
+          <div class="section-header">
+            <span class="section-eyebrow">03 &middot; Procedures of Interest</span>
+            <span class="section-meta" id="procCountLabel">3 Selected</span>
+          </div>
+          <div class="procedure-grid" id="procedureGrid"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-stack">
+          <button type="button" class="btn-primary" id="saveExportBtn">Save &amp; Export HD PNG</button>
+          <div class="btn-secondary-row">
+            <button type="button" class="btn-save" id="saveOnlyBtn">Save to Database</button>
+            <button type="button" class="btn-reset" id="resetFormBtn">Reset Form</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Live Editorial Card Preview -->
+      <main class="preview-gallery">
+        <div class="gallery-toolbar">
+          <span class="gallery-label">Live Editorial Card Preview</span>
+          <div class="theme-toggle" role="group" aria-label="Card Theme">
+            <button type="button" class="theme-btn active" data-theme="white">Pure White</button>
+            <button type="button" class="theme-btn" data-theme="navy">Deep Navy</button>
+          </div>
+        </div>
+
+        <div class="card-shell theme-white" id="cardCaptureNode">
+          <div class="card-red-stripe"></div>
+          <div class="card-watermark" aria-hidden="true"></div>
+
+          <!-- Top Row -->
+          <div class="card-top">
+            <div class="card-logo-slot">
+              <img class="card-uploaded-logo" id="cardUploadedLogo" alt="KMOA Logo" />
+              <div class="card-default-logo" id="cardDefaultLogo">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="5.5" />
+                  <path d="M20 6 A14 14 0 0 1 34 20" stroke="#9E3845" stroke-width="5.5" />
+                </svg>
+                <div>
+                  <div class="card-default-wordmark">KMOA</div>
+                  <div class="card-default-sub">Medical Business Management</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-eyebrow">SEOUL &middot; ULAANBAATAR<br />CONCIERGE</div>
+          </div>
+
+          <!-- Hero Center -->
+          <div class="card-hero">
+            <h1 class="card-member-name" id="cardMemberName">BAT-ERDENE SUKHBAATAR</h1>
+            <div class="card-rule-accent"></div>
+            <div class="card-procedures-wrap">
+              <div class="card-procedures-en" id="cardProceduresEn"></div>
+              <div class="card-procedures-mn" id="cardProceduresMn"></div>
+            </div>
+            <p class="card-welcome-line" id="cardWelcomeLine">Welcome to KMOA Seoul.</p>
+          </div>
+
+          <!-- Bottom Metadata Bar -->
+          <div class="card-bottom">
+            <div class="card-meta-stream">
+              <span id="cardMetaId">KMOA-MN-2027-0004</span>
+              <span class="meta-sep">&middot;</span>
+              <span id="cardMetaDob">1994.08.15</span>
+              <span class="meta-sep">&middot;</span>
+              <span id="cardMetaContact">+976 9911-8824</span>
+            </div>
+            <span class="card-club-label">Private Member</span>
+          </div>
+        </div>
+
+        <p class="preview-hint">Card expands dynamically when multiple procedures are selected. Export renders cleanly at 3&times; Retina PNG resolution.</p>
+      </main>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: MEMBER DATABASE ================= -->
+  <section class="tab-panel" id="tab-database">
+    <div class="crm-container">
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Members</span>
+          <span class="kpi-value" id="kpiTotal">0</span>
+        </div>
+        <div class="kpi-card accent-red">
+          <span class="kpi-label">New Inquiries</span>
+          <span class="kpi-value" id="kpiNew">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Booked</span>
+          <span class="kpi-value" id="kpiBooked">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Visited Seoul</span>
+          <span class="kpi-value" id="kpiVisited">0</span>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="crm-toolbar">
+        <input type="text" class="field-input crm-search" id="crmSearchInput" placeholder="Search by Name, Contact, or Member ID..." />
+        <select class="field-select crm-filter" id="crmStatusFilter">
+          <option value="">All Statuses</option>
+          <option value="New Inquiry">New Inquiry</option>
+          <option value="Consulting">Consulting</option>
+          <option value="Booked">Booked</option>
+          <option value="Visited Seoul">Visited Seoul</option>
+          <option value="VIP Returning">VIP Returning</option>
+        </select>
+        <select class="field-select crm-filter" id="crmProcFilter">
+          <option value="">All Procedures</option>
+        </select>
+        <button type="button" class="btn-csv" id="exportCsvBtn">Export CSV (Google Sheets Ready)</button>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-card">
+        <table class="crm-table">
+          <thead>
+            <tr>
+              <th>Member ID</th>
+              <th>Name</th>
+              <th>DOB</th>
+              <th>Contact</th>
+              <th>Source</th>
+              <th>Procedures</th>
+              <th>Status</th>
+              <th>Inquiries / Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="crmTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="deleteModalTitle">Remove Member Record?</div>
+      <div class="modal-desc" id="deleteModalDesc">This action will permanently remove the selected record from your local browser database.</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline-sm" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn-row btn-row-del" id="confirmDeleteBtn" style="padding:8px 14px;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LOGO_STORAGE_KEY = "kmoa_studio_logo_v2";
+    const CRM_STORAGE_KEY = "kmoa_studio_crm_v2";
+
+    const STATUS_OPTIONS = [
+      "New Inquiry",
+      "Consulting",
+      "Booked",
+      "Visited Seoul",
+      "VIP Returning"
+    ];
+
+    // 10 Korean Plastic Surgery & Aesthetic Procedure Categories (English + Mongolian Cyrillic)
+    const PROCEDURES = [
+      { id: "eyes", en: "Eyes", mn: "Нүд" },
+      { id: "nose", en: "Nose", mn: "Хамар" },
+      { id: "contour", en: "Facial Contouring", mn: "Нүүрний хэлбэр" },
+      { id: "lifting", en: "Anti-Aging & Lifting", mn: "Залуужуулах & Лифтинг" },
+      { id: "breast", en: "Breast Surgery", mn: "Хөхний мэс засал" },
+      { id: "body", en: "Body Contouring", mn: "Биеийн хэлбэр" },
+      { id: "skin", en: "Skin & Dermatology", mn: "Арьс арчилгаа" },
+      { id: "hair", en: "Hair Transplant", mn: "Үс шилжүүлэн суулгах" },
+      { id: "dental", en: "Dental Aesthetics", mn: "Шүдний гоо сайхан" },
+      { id: "revision", en: "Revision Surgery", mn: "Давтан мэс засал" }
+    ];
+
+    // 3 Realistic Mongolian Seed Records (loaded only if localStorage is empty)
+    const SEED_RECORDS = [
+      {
+        id: "KMOA-MN-2027-0001",
+        fullName: "ALTANTSETSEG BOLOR",
+        dob: "1992.04.18",
+        contact: "+976 9901-4420",
+        source: "Instagram",
+        status: "Booked",
+        welcome: "Welcome to KMOA Seoul.",
+        notes: "Requested female translator for consultation in Gangnam. Arriving mid-January.",
+        procedures: ["nose", "lifting", "skin"],
+        inquiryCount: 2,
+        lastUpdated: "2026.12.28"
+      },
+      {
+        id: "KMOA-MN-2027-0002",
+        fullName: "TEMUULEN GANBAT",
+        dob: "1989.11.03",
+        contact: "@temuulen.mn",
+        source: "Facebook",
+        status: "Visited Seoul",
+        welcome: "Welcome to KMOA Seoul.",
+        notes: "Completed initial hair transplant assessment. Planning follow-up in spring.",
+        procedures: ["hair", "skin"],
+        inquiryCount: 3,
+        lastUpdated: "2026.12.21"
+      },
+      {
+        id: "KMOA-MN-2027-0003",
+        fullName: "ENKHJIN MUNKHBAT",
+        dob: "1997.07.29",
+        contact: "+976 8812-3095",
+        source: "Referral",
+        status: "New Inquiry",
+        welcome: "Welcome to KMOA Seoul.",
+        notes: "Referred by returning member. Interested in facial contouring package.",
+        procedures: ["contour", "eyes", "dental"],
+        inquiryCount: 1,
+        lastUpdated: "2026.12.30"
+      }
+    ];
+
+    // Application State
+    let records = [];
+    let editingRecordId = null;
+    let duplicateMatchId = null;
+    let pendingDeleteId = null;
+    let selectedProcIds = new Set(["nose", "lifting", "skin"]);
+    let currentTheme = "white";
+
+    // DOM Elements
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const dbCountBadge = document.getElementById("dbCountBadge");
+
+    const logoFileInput = document.getElementById("logoFileInput");
+    const resetLogoBtn = document.getElementById("resetLogoBtn");
+    const logoThumbBox = document.getElementById("logoThumbBox");
+    const cardUploadedLogo = document.getElementById("cardUploadedLogo");
+    const cardDefaultLogo = document.getElementById("cardDefaultLogo");
+
+    const editingModePill = document.getElementById("editingModePill");
+    const activeMemberIdLabel = document.getElementById("activeMemberIdLabel");
+    const fullNameInput = document.getElementById("fullNameInput");
+    const dobInput = document.getElementById("dobInput");
+    const contactInput = document.getElementById("contactInput");
+    const sourceInput = document.getElementById("sourceInput");
+    const statusInput = document.getElementById("statusInput");
+    const welcomeInput = document.getElementById("welcomeInput");
+    const notesInput = document.getElementById("notesInput");
+
+    const duplicateBanner = document.getElementById("duplicateBanner");
+    const duplicateMessage = document.getElementById("duplicateMessage");
+    const loadDuplicateBtn = document.getElementById("loadDuplicateBtn");
+
+    const procedureGrid = document.getElementById("procedureGrid");
+    const procCountLabel = document.getElementById("procCountLabel");
+
+    const saveExportBtn = document.getElementById("saveExportBtn");
+    const saveOnlyBtn = document.getElementById("saveOnlyBtn");
+    const resetFormBtn = document.getElementById("resetFormBtn");
+
+    const themeButtons = document.querySelectorAll(".theme-btn");
+    const cardCaptureNode = document.getElementById("cardCaptureNode");
+    const cardMemberName = document.getElementById("cardMemberName");
+    const cardProceduresEn = document.getElementById("cardProceduresEn");
+    const cardProceduresMn = document.getElementById("cardProceduresMn");
+    const cardWelcomeLine = document.getElementById("cardWelcomeLine");
+    const cardMetaId = document.getElementById("cardMetaId");
+    const cardMetaDob = document.getElementById("cardMetaDob");
+    const cardMetaContact = document.getElementById("cardMetaContact");
+
+    const kpiTotal = document.getElementById("kpiTotal");
+    const kpiNew = document.getElementById("kpiNew");
+    const kpiBooked = document.getElementById("kpiBooked");
+    const kpiVisited = document.getElementById("kpiVisited");
+    const crmSearchInput = document.getElementById("crmSearchInput");
+    const crmStatusFilter = document.getElementById("crmStatusFilter");
+    const crmProcFilter = document.getElementById("crmProcFilter");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const crmTableBody = document.getElementById("crmTableBody");
+
+    const deleteModal = document.getElementById("deleteModal");
+    const deleteModalDesc = document.getElementById("deleteModalDesc");
+    const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+    const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+    const toastEl = document.getElementById("toast");
+
+    // Utilities
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function todayFormatted() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}.${m}.${day}`;
+    }
+
+    function normalizeText(value) {
+      return String(value || "").toLowerCase().replace(/[^a-z0-9\u0400-\u04ff]/g, "");
+    }
+
+    function generateNextMemberId() {
+      let maxNum = 0;
+      records.forEach((rec) => {
+        const match = String(rec.id || "").match(/(\d+)$/);
+        if (match) {
+          const n = parseInt(match[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      return `KMOA-MN-2027-${String(maxNum + 1).padStart(4, "0")}`;
+    }
+
+    // Storage Persistence
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(CRM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            records = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("Could not read CRM storage:", err);
+      }
+      records = SEED_RECORDS.map((r) => ({ ...r, procedures: [...r.procedures] }));
+      saveRecordsToStorage();
+    }
+
+    function saveRecordsToStorage() {
+      try {
+        localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(records));
+      } catch (err) {
+        showToast("Browser storage limit reached.");
+      }
+    }
+
+    // Logo Upload Persistence
+    function applyLogo(dataUrl) {
+      if (dataUrl) {
+        cardUploadedLogo.src = dataUrl;
+        cardUploadedLogo.style.display = "block";
+        cardDefaultLogo.style.display = "none";
+        logoThumbBox.innerHTML = `<img src="${dataUrl}" alt="Logo thumbnail" />`;
+      } else {
+        cardUploadedLogo.src = "";
+        cardUploadedLogo.style.display = "none";
+        cardDefaultLogo.style.display = "flex";
+        logoThumbBox.innerHTML = `<span style="font-size:9px;font-weight:700;color:#14204F;letter-spacing:0.12em;">KMOA</span>`;
+      }
+    }
+
+    function loadSavedLogo() {
+      try {
+        const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+        if (saved) applyLogo(saved);
+      } catch (err) {
+        console.warn("Logo read error:", err);
+      }
+    }
+
+    logoFileInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        applyLogo(dataUrl);
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+          showToast("Official KMOA logo saved.");
+        } catch (err) {
+          showToast("Logo applied (file too large to persist).");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetLogoBtn.addEventListener("click", () => {
+      logoFileInput.value = "";
+      applyLogo(null);
+      try {
+        localStorage.removeItem(LOGO_STORAGE_KEY);
+      } catch (err) {}
+      showToast("Reset to default KMOA vector wordmark.");
+    });
+
+    // Tab Switching
+    navTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        navTabs.forEach((t) => t.classList.toggle("active", t === tab));
+        tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+        if (target === "database") {
+          renderDatabase();
+        }
+      });
+    });
+
+    // Card Theme Toggle
+    themeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTheme = btn.dataset.theme;
+        themeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        cardCaptureNode.classList.toggle("theme-white", currentTheme === "white");
+        cardCaptureNode.classList.toggle("theme-navy", currentTheme === "navy");
+      });
+    });
+
+    // Smart Auto-Scaling Name Typography (32px -> minimum 18px)
+    function updateNameFontSize(nameStr) {
+      const len = nameStr.length;
+      let size = 32;
+      if (len > 36) size = 18;
+      else if (len > 30) size = 21;
+      else if (len > 24) size = 24;
+      else if (len > 18) size = 28;
+      cardMemberName.style.fontSize = `${size}px`;
+    }
+
+    // Sync Live Card Preview
+    function syncCardPreview() {
+      const displayName = fullNameInput.value.trim() || "MEMBER NAME";
+      const displayDob = dobInput.value.trim() || "YYYY.MM.DD";
+      const displayContact = contactInput.value.trim() || "CONTACT";
+      const displayWelcome = welcomeInput.value.trim() || "Welcome to KMOA Seoul.";
+      const displayId = editingRecordId || generateNextMemberId();
+
+      cardMemberName.textContent = displayName;
+      updateNameFontSize(displayName);
+      cardWelcomeLine.textContent = displayWelcome;
+      cardMetaId.textContent = displayId;
+      cardMetaDob.textContent = displayDob;
+      cardMetaContact.textContent = displayContact;
+      activeMemberIdLabel.textContent = editingRecordId ? editingRecordId : `Next: ${displayId}`;
+      editingModePill.style.display = editingRecordId ? "inline-flex" : "none";
+
+      // Render Selected Procedures as Editorial Typographic Inline Stream
+      const activeProcs = PROCEDURES.filter((p) => selectedProcIds.has(p.id));
+      cardProceduresEn.innerHTML = "";
+
+      if (activeProcs.length === 0) {
+        cardProceduresEn.innerHTML = `<span style="opacity:0.45;font-style:italic;letter-spacing:0.06em;">SELECT PROCEDURES</span>`;
+        cardProceduresMn.textContent = "";
+      } else {
+        activeProcs.forEach((proc, idx) => {
+          const item = document.createElement("span");
+          item.textContent = proc.en.toUpperCase();
+          cardProceduresEn.appendChild(item);
+          if (idx < activeProcs.length - 1) {
+            const sep = document.createElement("span");
+            sep.className = "proc-dot";
+            sep.textContent = "·";
+            cardProceduresEn.appendChild(sep);
+          }
+        });
+        cardProceduresMn.textContent = activeProcs.map((p) => p.mn).join("  /  ");
+      }
+
+      procCountLabel.textContent = `${activeProcs.length} Selected`;
+    }
+
+    // Real-Time Duplicate Check
+    function checkDuplicates() {
+      const normName = normalizeText(fullNameInput.value);
+      const normContact = normalizeText(contactInput.value);
+
+      if (normName.length < 4 && normContact.length < 5) {
+        duplicateBanner.classList.remove("show");
+        duplicateMatchId = null;
+        return;
+      }
+
+      const match = records.find((rec) => {
+        if (rec.id === editingRecordId) return false;
+        const rName = normalizeText(rec.fullName);
+        const rContact = normalizeText(rec.contact);
+        return (normContact.length >= 5 && rContact === normContact) ||
+               (normName.length >= 4 && rName === normName);
+      });
+
+      if (match) {
+        duplicateMatchId = match.id;
+        duplicateMessage.textContent =
+          `Existing record found: ${match.fullName} — Last inquiry ${match.lastUpdated} (${match.status}) — ${match.inquiryCount} previous visits/inquiries.`;
+        duplicateBanner.classList.add("show");
+      } else {
+        duplicateBanner.classList.remove("show");
+        duplicateMatchId = null;
+      }
+    }
+
+    [fullNameInput, dobInput, contactInput, welcomeInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        syncCardPreview();
+        checkDuplicates();
+      });
+    });
+
+    // Load Existing Record into Studio
+    function loadRecordIntoStudio(recordId) {
+      const rec = records.find((r) => r.id === recordId);
+      if (!rec) return;
+
+      editingRecordId = rec.id;
+      fullNameInput.value = rec.fullName;
+      dobInput.value = rec.dob;
+      contactInput.value = rec.contact;
+      sourceInput.value = rec.source;
+      statusInput.value = rec.status;
+      welcomeInput.value = rec.welcome || "Welcome to KMOA Seoul.";
+      notesInput.value = rec.notes || "";
+      selectedProcIds = new Set(rec.procedures || []);
+
+      duplicateBanner.classList.remove("show");
+      duplicateMatchId = null;
+      renderProcedureChips();
+      syncCardPreview();
+
+      // Switch to Studio tab
+      document.querySelector('.nav-tab[data-tab="studio"]').click();
+      showToast(`Loaded ${rec.id} into Studio.`);
+    }
+
+    loadDuplicateBtn.addEventListener("click", () => {
+      if (duplicateMatchId) loadRecordIntoStudio(duplicateMatchId);
+    });
+
+    // Render Procedure Chips
+    function renderProcedureChips() {
+      procedureGrid.innerHTML = "";
+      PROCEDURES.forEach((proc) => {
+        const isActive = selectedProcIds.has(proc.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `proc-chip${isActive ? " active" : ""}`;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.innerHTML = `
+          <div class="proc-text">
+            <span class="proc-en">${proc.en}</span>
+            <span class="proc-mn">${proc.mn}</span>
+          </div>
+          <span class="proc-check" aria-hidden="true"></span>
+        `;
+        btn.addEventListener("click", () => {
+          if (selectedProcIds.has(proc.id)) selectedProcIds.delete(proc.id);
+          else selectedProcIds.add(proc.id);
+          renderProcedureChips();
+          syncCardPreview();
+        });
+        procedureGrid.appendChild(btn);
+      });
+    }
+
+    // Save or Update Record in CRM
+    function saveCurrentRecord() {
+      const fullName = fullNameInput.value.trim();
+      const contact = contactInput.value.trim();
+
+      if (!fullName) {
+        showToast("Please enter Member Full Name before saving.");
+        fullNameInput.focus();
+        return null;
+      }
+
+      const now = todayFormatted();
+      const procs = Array.from(selectedProcIds);
+
+      if (editingRecordId) {
+        const idx = records.findIndex((r) => r.id === editingRecordId);
+        if (idx !== -1) {
+          records[idx] = {
+            ...records[idx],
+            fullName,
+            dob: dobInput.value.trim(),
+            contact,
+            source: sourceInput.value,
+            status: statusInput.value,
+            welcome: welcomeInput.value.trim() || "Welcome to KMOA Seoul.",
+            notes: notesInput.value.trim(),
+            procedures: procs,
+            inquiryCount: (records[idx].inquiryCount || 1) + 1,
+            lastUpdated: now
+          };
+          saveRecordsToStorage();
+          updateDatabaseStats();
+          syncCardPreview();
+          return records[idx];
+        }
+      }
+
+      const newRecord = {
+        id: generateNextMemberId(),
+        fullName,
+        dob: dobInput.value.trim(),
+        contact,
+        source: sourceInput.value,
+        status: statusInput.value,
+        welcome: welcomeInput.value.trim() || "Welcome to KMOA Seoul.",
+        notes: notesInput.value.trim(),
+        procedures: procs,
+        inquiryCount: 1,
+        lastUpdated: now
+      };
+
+      records.unshift(newRecord);
+      editingRecordId = newRecord.id;
+      saveRecordsToStorage();
+      updateDatabaseStats();
+      syncCardPreview();
+      checkDuplicates();
+      return newRecord;
+    }
+
+    saveOnlyBtn.addEventListener("click", () => {
+      const saved = saveCurrentRecord();
+      if (saved) showToast(`Saved ${saved.id} to Member Database.`);
+    });
+
+    saveExportBtn.addEventListener("click", async () => {
+      const saved = saveCurrentRecord();
+      if (!saved) return;
+
+      if (typeof html2canvas === "undefined") {
+        showToast("Export engine loading. Please retry.");
+        return;
+      }
+
+      saveExportBtn.disabled = true;
+      const prevLabel = saveExportBtn.textContent;
+      saveExportBtn.textContent = "Rendering 3x Retina PNG...";
+
+      try {
+        const canvas = await html2canvas(cardCaptureNode, {
+          scale: 3,
+          backgroundColor: currentTheme === "navy" ? "#14204F" : "#FFFFFF",
+          useCORS: true,
+          logging: false
+        });
+        const link = document.createElement("a");
+        link.download = `${saved.id}-KMOA-Card.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast(`Saved & exported ${saved.id}-KMOA-Card.png`);
+      } catch (err) {
+        console.error(err);
+        showToast("Export failed. Please try again.");
+      } finally {
+        saveExportBtn.disabled = false;
+        saveExportBtn.textContent = prevLabel;
+      }
+    });
+
+    resetFormBtn.addEventListener("click", () => {
+      editingRecordId = null;
+      duplicateMatchId = null;
+      fullNameInput.value = "";
+      dobInput.value = "";
+      contactInput.value = "";
+      sourceInput.value = "Facebook";
+      statusInput.value = "New Inquiry";
+      welcomeInput.value = "Welcome to KMOA Seoul.";
+      notesInput.value = "";
+      selectedProcIds = new Set();
+      duplicateBanner.classList.remove("show");
+      renderProcedureChips();
+      syncCardPreview();
+      showToast("Form cleared for new member entry.");
+    });
+
+    // ================= TAB 2: DATABASE FUNCTIONS =================
+    function populateProcedureFilter() {
+      PROCEDURES.forEach((proc) => {
+        const opt = document.createElement("option");
+        opt.value = proc.id;
+        opt.textContent = `${proc.en} / ${proc.mn}`;
+        crmProcFilter.appendChild(opt);
+      });
+    }
+
+    function updateDatabaseStats() {
+      dbCountBadge.textContent = records.length;
+      kpiTotal.textContent = records.length;
+      kpiNew.textContent = records.filter((r) => r.status === "New Inquiry").length;
+      kpiBooked.textContent = records.filter((r) => r.status === "Booked").length;
+      kpiVisited.textContent = records.filter((r) => r.status === "Visited Seoul" || r.status === "VIP Returning").length;
+    }
+
+    function renderDatabase() {
+      updateDatabaseStats();
+      const query = crmSearchInput.value.trim().toLowerCase();
+      const statusFilter = crmStatusFilter.value;
+      const procFilter = crmProcFilter.value;
+
+      const filtered = records.filter((rec) => {
+        const matchesQuery = !query ||
+          rec.fullName.toLowerCase().includes(query) ||
+          (rec.contact || "").toLowerCase().includes(query) ||
+          (rec.id || "").toLowerCase().includes(query);
+        const matchesStatus = !statusFilter || rec.status === statusFilter;
+        const matchesProc = !procFilter || (rec.procedures || []).includes(procFilter);
+        return matchesQuery && matchesStatus && matchesProc;
+      });
+
+      crmTableBody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        crmTableBody.innerHTML = `<tr><td colspan="9" class="empty-table-state">No matching member records found.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((rec) => {
+        const procLabels = (rec.procedures || [])
+          .map((id) => {
+            const p = PROCEDURES.find((item) => item.id === id);
+            return p ? p.en : id;
+          })
+          .join(" · ");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="cell-id">${rec.id}</td>
+          <td class="cell-name">${rec.fullName}</td>
+          <td>${rec.dob || "—"}</td>
+          <td>${rec.contact || "—"}</td>
+          <td>${rec.source || "—"}</td>
+          <td class="cell-procs">${procLabels || "—"}</td>
+          <td>
+            <select class="status-select-inline" data-id="${rec.id}">
+              ${STATUS_OPTIONS.map((st) => `<option value="${st}"${st === rec.status ? " selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+          <td>
+            <div class="inquiry-meta">
+              <div><strong>${rec.inquiryCount || 1}</strong> ${rec.inquiryCount === 1 ? "inquiry" : "inquiries"}</div>
+              <div class="inquiry-date">${rec.lastUpdated || "—"}</div>
+            </div>
+          </td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn-row btn-row-load" data-load="${rec.id}">Load in Studio</button>
+              <button type="button" class="btn-row btn-row-del" data-del="${rec.id}">Delete</button>
+            </div>
+          </td>
+        `;
+        crmTableBody.appendChild(tr);
+      });
+
+      // Inline Status Updates
+      crmTableBody.querySelectorAll(".status-select-inline").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const recId = e.target.dataset.id;
+          const target = records.find((r) => r.id === recId);
+          if (target) {
+            target.status = e.target.value;
+            target.lastUpdated = todayFormatted();
+            saveRecordsToStorage();
+            updateDatabaseStats();
+            showToast(`Updated ${recId} status to ${target.status}.`);
+          }
+        });
+      });
+
+      // Load Buttons
+      crmTableBody.querySelectorAll("[data-load]").forEach((btn) => {
+        btn.addEventListener("click", () => loadRecordIntoStudio(btn.dataset.load));
+      });
+
+      // Delete Buttons
+      crmTableBody.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rec = records.find((r) => r.id === btn.dataset.del);
+          if (!rec) return;
+          pendingDeleteId = rec.id;
+          deleteModalDesc.textContent = `Permanently delete ${rec.fullName} (${rec.id}) from the Member Database?`;
+          deleteModal.classList.add("open");
+        });
+      });
+    }
+
+    cancelDeleteBtn.addEventListener("click", () => {
+      pendingDeleteId = null;
+      deleteModal.classList.remove("open");
+    });
+
+    confirmDeleteBtn.addEventListener("click", () => {
+      if (pendingDeleteId) {
+        records = records.filter((r) => r.id !== pendingDeleteId);
+        if (editingRecordId === pendingDeleteId) editingRecordId = null;
+        saveRecordsToStorage();
+        renderDatabase();
+        syncCardPreview();
+        showToast("Record deleted.");
+      }
+      pendingDeleteId = null;
+      deleteModal.classList.remove("open");
+    });
+
+    [crmSearchInput, crmStatusFilter, crmProcFilter].forEach((el) => {
+      el.addEventListener("input", renderDatabase);
+      el.addEventListener("change", renderDatabase);
+    });
+
+    // UTF-8 BOM CSV Export for Excel / Google Sheets (preserves Mongolian Cyrillic)
+    exportCsvBtn.addEventListener("click", () => {
+      const headers = [
+        "Member ID",
+        "Full Name",
+        "Date of Birth",
+        "Contact",
+        "Lead Source",
+        "Procedures (EN / MN)",
+        "Status",
+        "Inquiry Count",
+        "Last Updated",
+        "Welcome Message",
+        "Staff Notes"
+      ];
+
+      const escapeCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+
+      const rows = records.map((rec) => {
+        const procText = (rec.procedures || [])
+          .map((id) => {
+            const p = PROCEDURES.find((item) => item.id === id);
+            return p ? `${p.en} (${p.mn})` : id;
+          })
+          .join("; ");
+
+        return [
+          rec.id,
+          rec.fullName,
+          rec.dob,
+          rec.contact,
+          rec.source,
+          procText,
+          rec.status,
+          rec.inquiryCount || 1,
+          rec.lastUpdated,
+          rec.welcome,
+          rec.notes
+        ].map(escapeCell).join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.map(escapeCell).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `KMOA-Member-Database-${todayFormatted().replace(/\./g, "-")}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported UTF-8 CSV (Google Sheets Ready).");
+    });
+
+    // Initialize Application
+    loadSavedLogo();
+    loadRecords();
+    populateProcedureFilter();
+    renderProcedureChips();
+    syncCardPreview();
+    renderDatabase();
+  </script>
+</body>
+</html>
